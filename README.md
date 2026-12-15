@@ -4,6 +4,8 @@
 
 > **All data is fictional.** "Silver Pine Lodge", its site plan and every number in the sample sheet are invented (`scripts/make-site.mjs`, `scripts/make-sample.mjs`). The only real input is public heating-degree-day weather data for the region (Open-Meteo).
 
+> **Why there's one commit:** this was developed in a private repo and published here as a clean snapshot, with company names and data replaced by fictional stand-ins. The working history stayed private.
+
 ![Overview](docs/overview.png)
 
 ---
