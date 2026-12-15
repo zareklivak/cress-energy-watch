@@ -16,6 +16,8 @@ At a typical resort property, gas tracking is a hand-built spreadsheet: one row 
 
 Cress answers that **from the bills alone**, with no site visit, sensors or system integrations.
 
+![Upload: drop the utility spreadsheet or bill PDFs, or use the sample data](docs/upload.png)
+
 ## What it catches
 
 The detection engine (`src/engine/signals.ts`) is deterministic, weather-aware and fully unit-tested. Every threshold lives in one table (`T`), so each flag can be explained.
@@ -36,12 +38,23 @@ Each flag becomes a card: what happened, why we think so, the likely causes with
 
 ![Anomaly detail](docs/anomaly-detail.png)
 
+The meters view shows where the gas actually went. Here the pool burns 48% of the season's gas, which is why it gets the *Dominant meter* flag:
+
+![Meters: share of season gas per meter, with flagged months marked](docs/meters.png)
+
 ## Product decisions
 
 - **Rules find, the LLM only reads.** Claude is used for one job: turning messy uploads (any spreadsheet layout, or bill PDFs) into a strict schema (`server/normalize.ts`), constrained to a JSON schema, with "never invent readings" in the instructions. All detection is deterministic and explainable.
 - **Dollars first.** Every flag carries an at-stake figure, and the overview groups them into *Inspect equipment / Check bills with the utility / Reset next season's budget*, the three jobs a property manager can actually act on.
 - **Honest about levels.** Level 1 (bills only) works today. Level 2 (connected meters and building controls: short-cycling boilers, after-hours runtime) is shown as a clearly labeled preview, never as live.
 - **Built for the person who pays the bill.** Plain English, no jargon, mobile layout down to 390px, and a printable monthly report for the board.
+
+![Budget planner: next season's budget rebuilt from this season's use](docs/budget.png)
+*The budget planner rebuilds next season's budget from this season's use, with billing errors and one-off spikes taken out and adjusted to a normal winter. It exports straight into the board packet.*
+
+<p align="center"><img src="docs/report.png" alt="Monthly board report" width="74%"> <img src="docs/mobile.png" alt="Overview on a phone" width="21%"></p>
+
+*The monthly board report (prints to PDF) and the overview on a phone.*
 
 ## Stack
 
